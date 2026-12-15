@@ -1,0 +1,120 @@
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F4F6FB"
+        android:fillViewport="true">
+
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Word Details"
+                android:textColor="#20243A"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp" />
+
+        <TextView
+                android:id="@+id/tvDetailTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Word Title"
+                android:textColor="#20243A"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp" />
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Meaning"
+                android:textColor="#303448"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+        <TextView
+                android:id="@+id/tvDetailMeaning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Word meaning"
+                android:textColor="#666B7A"
+                android:textSize="15sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp" />
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Synonyms"
+                android:textColor="#303448"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+        <TextView
+                android:id="@+id/tvDetailSynonyms"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Word synonyms"
+                android:textColor="#666B7A"
+                android:textSize="15sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp" />
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Details"
+                android:textColor="#303448"
+                android:textStyle="bold"
+                android:textSize="16sp" />
+
+        <TextView
+                android:id="@+id/tvDetailDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Additional details"
+                android:textColor="#666B7A"
+                android:textSize="15sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="32dp" />
+
+        <Button
+                android:id="@+id/btnMarkDone"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Mark as Completed"
+                android:textAllCaps="false" />
+
+        <Button
+                android:id="@+id/btnUpdateWord"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Update Word"
+                android:textAllCaps="false"
+                android:layout_marginTop="10dp" />
+
+        <Button
+                android:id="@+id/btnDeleteWord"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Delete Word"
+                android:textAllCaps="false"
+                android:layout_marginTop="10dp" />
+
+        <Button
+                android:id="@+id/btnBack"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:text="Back"
+                android:textAllCaps="false"
+                android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+</ScrollView>
