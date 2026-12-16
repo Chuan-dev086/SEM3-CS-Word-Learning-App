@@ -32,6 +32,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyState: LinearLayout
+    private lateinit var tvEmptyTitle: TextView
+    private lateinit var tvEmptySubtitle: TextView
     private lateinit var searchEt: EditText
     private lateinit var btnSort: TextView
 
@@ -56,6 +58,8 @@ class MainActivity : AppCompatActivity() {
 
         recyclerView = findViewById(R.id.recyclerViewWords)
         emptyState = findViewById(R.id.tvEmptyState)
+        tvEmptyTitle = findViewById(R.id.tvEmptyTitle)
+        tvEmptySubtitle = findViewById(R.id.tvEmptySubtitle)
         searchEt = findViewById(R.id.searchEt)
         btnSort = findViewById(R.id.btnSort)
 
@@ -149,9 +153,25 @@ class MainActivity : AppCompatActivity() {
                 wordAdapter.updateWords(words)
 
                 // Update empty state
+// Update empty state
                 if (words.isEmpty()) {
                     recyclerView.visibility = View.GONE
                     emptyState.visibility = View.VISIBLE
+
+                    when {
+                        searchQuery.isNotBlank() -> {
+                            tvEmptyTitle.text = "No matching words found"
+                            tvEmptySubtitle.text = "Try searching with a different keyword."
+                        }
+                        showingCompleted -> {
+                            tvEmptyTitle.text = "No completed words yet"
+                            tvEmptySubtitle.text = "Complete a word to see it here!"
+                        }
+                        else -> {
+                            tvEmptyTitle.text = "You have no words yet"
+                            tvEmptySubtitle.text = "Add a new word to start learning!"
+                        }
+                    }
                 } else {
                     recyclerView.visibility = View.VISIBLE
                     emptyState.visibility = View.GONE
