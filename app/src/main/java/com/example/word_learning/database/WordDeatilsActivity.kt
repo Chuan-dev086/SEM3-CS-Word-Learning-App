@@ -1,4 +1,3 @@
-
 package com.example.word_learning
 
 import android.os.Bundle
@@ -8,12 +7,19 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.example.word_learning.database.WordDao
 import com.example.word_learning.database.WordDatabase
 import kotlinx.coroutines.launch
 
 class WordDetailsActivity : AppCompatActivity() {
 
     private var wordId: Int = -1
+    private lateinit var wordDao: WordDao
+    private lateinit var tvTitle: TextView
+    private lateinit var tvMeaning: TextView
+    private lateinit var tvSynonyms: TextView
+    private lateinit var tvDetails: TextView
+    private lateinit var btnDone: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,43 +32,19 @@ class WordDetailsActivity : AppCompatActivity() {
             return
         }
 
-        val wordDao = WordDatabase
+        wordDao = WordDatabase
             .getDatabase(applicationContext)
             .wordDao()
 
-        val tvTitle = findViewById<TextView>(R.id.tvDetailTitle)
-        val tvMeaning = findViewById<TextView>(R.id.tvDetailMeaning)
-        val tvSynonyms = findViewById<TextView>(R.id.tvDetailSynonyms)
-        val tvDetails = findViewById<TextView>(R.id.tvDetailDetails)
+        tvTitle = findViewById(R.id.tvDetailTitle)
+        tvMeaning = findViewById(R.id.tvDetailMeaning)
+        tvSynonyms = findViewById(R.id.tvDetailSynonyms)
+        tvDetails = findViewById(R.id.tvDetailDetails)
 
-        val btnDone = findViewById<Button>(R.id.btnMarkDone)
+        btnDone = findViewById(R.id.btnMarkDone)
         val btnUpdate = findViewById<Button>(R.id.btnUpdateWord)
         val btnDelete = findViewById<Button>(R.id.btnDeleteWord)
         val btnBack = findViewById<Button>(R.id.btnBack)
-
-        // Load word details
-        lifecycleScope.launch {
-            val word = wordDao.getWordById(wordId)
-
-            if (word == null) {
-                Toast.makeText(
-                    this@WordDetailsActivity,
-                    "Word not found.",
-                    Toast.LENGTH_SHORT
-                ).show()
-                finish()
-                return@launch
-            }
-
-            tvTitle.text = word.title
-            tvMeaning.text = word.meaning
-            tvSynonyms.text = word.synonyms.ifBlank { "No synonyms added." }
-            tvDetails.text = word.details.ifBlank { "No additional details." }
-
-            if (word.isCompleted) {
-                btnDone.text = "Mark as New"
-            }
-        }
 
         // Mark as completed or move back to new words
         btnDone.setOnClickListener {
@@ -124,6 +106,34 @@ class WordDetailsActivity : AppCompatActivity() {
 
         btnBack.setOnClickListener {
             finish()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadWordDetails()
+    }
+
+    private fun loadWordDetails() {
+        lifecycleScope.launch {
+            val word = wordDao.getWordById(wordId)
+
+            if (word == null) {
+                Toast.makeText(
+                    this@WordDetailsActivity,
+                    "Word not found.",
+                    Toast.LENGTH_SHORT
+                ).show()
+                finish()
+                return@launch
+            }
+
+            tvTitle.text = word.title
+            tvMeaning.text = word.meaning
+            tvSynonyms.text = word.synonyms.ifBlank { "No synonyms added." }
+            tvDetails.text = word.details.ifBlank { "No additional details." }
+
+            btnDone.text = if (word.isCompleted) "Mark as New" else "Mark as Completed"
         }
     }
 }

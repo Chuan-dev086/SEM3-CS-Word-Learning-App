@@ -1,139 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        android:id="@+id/main"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="#F4F6FB">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6FB"
+    android:orientation="vertical">
     <!-- Search bar and sort button -->
     <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="16dp"
-            android:background="#FFFFFF">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="16dp">
 
         <EditText
-                android:id="@+id/searchEt"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:hint="Search words..."
-                android:singleLine="true"
-                android:inputType="text"
-                android:paddingHorizontal="14dp"
-                android:background="@android:drawable/edit_text"
-                android:textSize="15sp" />
+            android:id="@+id/searchEt"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@android:drawable/edit_text"
+            android:hint="Search words..."
+            android:inputType="text"
+            android:paddingHorizontal="14dp"
+            android:singleLine="true"
+            android:textSize="15sp" />
 
         <TextView
-                android:id="@+id/btnSort"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="10dp"
-                android:gravity="center"
-                android:text="⇅"
-                android:textSize="26sp"
-                android:textColor="#2878D0"
-                android:background="?attr/selectableItemBackground"
-                android:contentDescription="Sort words"
-                android:clickable="true"
-                android:focusable="true" />
+            android:id="@+id/btnSort"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="10dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:contentDescription="Sort words"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="⇅"
+            android:textColor="#2878D0"
+            android:textSize="26sp" />
 
     </LinearLayout>
 
     <!-- Page title -->
     <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="My Vocabulary"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#202B3C"
-            android:paddingStart="18dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="12dp" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        android:text="My Vocabulary"
+        android:textColor="#202B3C"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <!-- Word tabs -->
     <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp">
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
 
         <TextView
-                android:id="@+id/tabNewWords"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="New Words"
-                android:textStyle="bold"
-                android:textColor="#2878D0"
-                android:background="#FFFFFF"
-                android:clickable="true"
-                android:focusable="true" />
+            android:id="@+id/tabNewWords"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#FFFFFF"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="New Words"
+            android:textColor="#2878D0"
+            android:textStyle="bold" />
 
         <TextView
-                android:id="@+id/tabCompletedWords"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="Completed Words"
-                android:textColor="#777777"
-                android:background="#E9EDF4"
-                android:clickable="true"
-                android:focusable="true" />
+            android:id="@+id/tabCompletedWords"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#E9EDF4"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="Completed Words"
+            android:textColor="#777777" />
 
     </LinearLayout>
 
     <!-- Word list and empty state -->
     <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:padding="12dp">
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp">
 
         <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerViewWords"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:paddingBottom="8dp"
-                android:visibility="gone" />
+            android:id="@+id/recyclerViewWords"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            android:visibility="gone" />
 
         <LinearLayout
-                android:id="@+id/tvEmptyState"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="visible">
+            android:id="@+id/tvEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="visible">
 
             <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="📖"
-                    android:textSize="64sp" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📖"
+                android:textSize="64sp" />
 
             <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="You have no words yet"
-                    android:textSize="17sp"
-                    android:textStyle="bold"
-                    android:textColor="#596579" />
+                android:id="@+id/tvEmptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="You have no words yet"
+                android:textColor="#596579"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
             <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Add a new word to start learning!"
-                    android:textSize="14sp"
-                    android:textColor="#929BAA" />
+                android:id="@+id/tvEmptySubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Add a new word to start learning!"
+                android:textColor="#929BAA"
+                android:textSize="14sp" />
 
         </LinearLayout>
 
@@ -141,15 +142,15 @@
 
     <!-- Add word button -->
     <Button
-            android:id="@+id/btnAddWord"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginBottom="12dp"
-            android:text="+  Add New Word"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#2878D0" />
+        android:id="@+id/btnAddWord"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:backgroundTint="#2878D0"
+        android:text="+  Add New Word"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 
 </LinearLayout>
