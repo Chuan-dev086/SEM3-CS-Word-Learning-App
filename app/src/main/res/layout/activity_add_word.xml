@@ -1,123 +1,165 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#F4F6FB"
-        android:fillViewport="true">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
 
     <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top title bar -->
+        <TextView
+            android:id="@+id/tvAddWordHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="16dp"
+            android:text="Add New Word"
+            android:textColor="#1F2328"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Top divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#D0D7DE" />
+
+        <!-- Form section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="24dp">
 
-        <TextView
-                android:id="@+id/tvAddWordHeading"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Add New Word"
-                android:textColor="#20243A"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="8dp" />
+                android:layout_marginBottom="8dp"
+                android:text="Title"
+                android:textColor="#1F2328"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Update existing word details."
-                android:textColor="#777B8B"
-                android:textSize="14sp"
-                android:layout_marginBottom="28dp" />
-
-        <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Word Title"
-                android:textStyle="bold"
-                android:textColor="#303448"
-                android:layout_marginBottom="8dp" />
-
-        <EditText
+            <EditText
                 android:id="@+id/etTitle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Enter word title"
+                android:layout_height="46dp"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_input_box"
+                android:hint="Title"
                 android:inputType="textCapSentences"
-                android:padding="14dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="20dp" />
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="#1F2328"
+                android:textColorHint="#9CA3AF"
+                android:textSize="15sp" />
 
-        <TextView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:text="Meaning"
-                android:textStyle="bold"
-                android:textColor="#303448"
-                android:layout_marginBottom="8dp" />
+                android:textColor="#1F2328"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <EditText
+            <EditText
                 android:id="@+id/etMeaning"
                 android:layout_width="match_parent"
-                android:layout_height="110dp"
-                android:hint="Enter the meaning"
-                android:gravity="top"
+                android:layout_height="46dp"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_input_box"
+                android:hint="Meaning"
                 android:inputType="textCapSentences|textMultiLine"
-                android:padding="14dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="20dp" />
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:textColor="#1F2328"
+                android:textColorHint="#9CA3AF"
+                android:textSize="15sp" />
 
-        <TextView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:text="Synonyms"
-                android:textStyle="bold"
-                android:textColor="#303448"
-                android:layout_marginBottom="8dp" />
+                android:textColor="#1F2328"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <EditText
+            <EditText
                 android:id="@+id/etSynonyms"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Enter synonyms (separate with commas)"
+                android:layout_height="46dp"
+                android:layout_marginBottom="18dp"
+                android:background="@drawable/bg_input_box"
+                android:hint="Synonym"
                 android:inputType="textCapSentences"
-                android:padding="14dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="20dp" />
+                android:paddingHorizontal="14dp"
+                android:singleLine="true"
+                android:textColor="#1F2328"
+                android:textColorHint="#9CA3AF"
+                android:textSize="15sp" />
 
-        <TextView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:text="Details"
-                android:textStyle="bold"
-                android:textColor="#303448"
-                android:layout_marginBottom="8dp" />
+                android:textColor="#1F2328"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <EditText
+            <EditText
                 android:id="@+id/etDetails"
                 android:layout_width="match_parent"
-                android:layout_height="130dp"
-                android:hint="Enter additional details or example sentences"
+                android:layout_height="110dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_input_box"
                 android:gravity="top"
+                android:hint="Details"
                 android:inputType="textCapSentences|textMultiLine"
                 android:padding="14dp"
-                android:background="@android:drawable/edit_text"
-                android:layout_marginBottom="28dp" />
+                android:textColor="#1F2328"
+                android:textColorHint="#9CA3AF"
+                android:textSize="15sp" />
 
-        <Button
+            <!-- Spacer to push the primary button to the bottom -->
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <!-- Primary submit button -->
+            <Button
                 android:id="@+id/btnSaveWord"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:text="Save Word"
+                android:layout_height="48dp"
+                android:backgroundTint="#1DA1F2"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Add"
                 android:textAllCaps="false"
-                android:textSize="16sp" />
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="24dp" />
 
-        <Button
+            <!-- Kept for compatibility with AddWordActivity.kt; hidden to match mockup -->
+            <Button
                 android:id="@+id/btnCancel"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:text="Cancel"
-                android:textAllCaps="false"
-                android:layout_marginTop="8dp" />
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

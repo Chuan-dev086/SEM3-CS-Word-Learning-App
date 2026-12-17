@@ -133,7 +133,7 @@ class WordDetailsActivity : AppCompatActivity() {
             tvSynonyms.text = word.synonyms.ifBlank { "No synonyms added." }
             tvDetails.text = word.details.ifBlank { "No additional details." }
 
-            btnDone.text = if (word.isCompleted) "Mark as New" else "Mark as Completed"
+            btnDone.text = if (word.isCompleted) "Undone" else "Done"
         }
     }
 }
