@@ -1,4 +1,3 @@
-
 package com.example.word_learning
 
 import android.content.Intent
@@ -33,7 +32,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyState: LinearLayout
     private lateinit var tvEmptyTitle: TextView
-    private lateinit var tvEmptySubtitle: TextView
+
     private lateinit var searchEt: EditText
     private lateinit var btnSort: TextView
 
@@ -59,7 +58,7 @@ class MainActivity : AppCompatActivity() {
         recyclerView = findViewById(R.id.recyclerViewWords)
         emptyState = findViewById(R.id.tvEmptyState)
         tvEmptyTitle = findViewById(R.id.tvEmptyTitle)
-        tvEmptySubtitle = findViewById(R.id.tvEmptySubtitle)
+
         searchEt = findViewById(R.id.searchEt)
         btnSort = findViewById(R.id.btnSort)
 
@@ -87,7 +86,8 @@ class MainActivity : AppCompatActivity() {
         searchEt.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(
                 s: CharSequence?, start: Int, count: Int, after: Int
-            ) {}
+            ) {
+            }
 
             override fun onTextChanged(
                 s: CharSequence?, start: Int, before: Int, count: Int
@@ -152,8 +152,8 @@ class MainActivity : AppCompatActivity() {
                 // Update the existing adapter with database results
                 wordAdapter.updateWords(words)
 
+
                 // Update empty state
-// Update empty state
                 if (words.isEmpty()) {
                     recyclerView.visibility = View.GONE
                     emptyState.visibility = View.VISIBLE
@@ -161,15 +161,16 @@ class MainActivity : AppCompatActivity() {
                     when {
                         searchQuery.isNotBlank() -> {
                             tvEmptyTitle.text = "No matching words found"
-                            tvEmptySubtitle.text = "Try searching with a different keyword."
+
                         }
+
                         showingCompleted -> {
                             tvEmptyTitle.text = "No completed words yet"
-                            tvEmptySubtitle.text = "Complete a word to see it here!"
+
                         }
+
                         else -> {
                             tvEmptyTitle.text = "You have no words yet"
-                            tvEmptySubtitle.text = "Add a new word to start learning!"
                         }
                     }
                 } else {
@@ -179,7 +180,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
 
 
     private fun updateTabAppearance() {
@@ -223,14 +223,17 @@ class MainActivity : AppCompatActivity() {
                         sortBy = "title"
                         ascending = true
                     }
+
                     1 -> {
                         sortBy = "title"
                         ascending = false
                     }
+
                     2 -> {
                         sortBy = "date"
                         ascending = true
                     }
+
                     3 -> {
                         sortBy = "date"
                         ascending = false

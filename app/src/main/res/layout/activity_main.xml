@@ -77,6 +77,14 @@
             android:padding="32dp"
             android:visibility="gone">
 
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="Empty word list icon"
+                android:src="@drawable/ic_document"
+                app:tint="#9CA3AF" />
+
             <TextView
                 android:id="@+id/tvEmptyTitle"
                 android:layout_width="wrap_content"
@@ -87,15 +95,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvEmptySubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="Add a new word to start learning!"
-                android:textColor="#757575"
-                android:textSize="14sp" />
+
 
         </LinearLayout>
 
