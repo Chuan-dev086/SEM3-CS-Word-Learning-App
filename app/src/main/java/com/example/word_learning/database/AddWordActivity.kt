@@ -1,4 +1,3 @@
-
 package com.example.word_learning
 
 import android.os.Bundle
@@ -41,9 +40,11 @@ class AddWordActivity : AppCompatActivity() {
 
         // Load existing word when editing
         if (wordId != -1) {
+
             findViewById<TextView>(
                 R.id.tvAddWordHeading
             )?.text = "Update Word"
+            btnSave.text = "Update"
 
             lifecycleScope.launch {
                 val word = wordDao.getWordById(wordId)
