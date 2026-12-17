@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -208,37 +209,22 @@ class MainActivity : AppCompatActivity() {
 
 
     private fun showSortDialog() {
-        val sortOptions = arrayOf(
-            "Title (A - Z)",
-            "Title (Z - A)",
-            "Date (Oldest First)",
-            "Date (Newest First)"
-        )
+        val dialogView = layoutInflater.inflate(R.layout.dialog_sort, null)
+        val rbSortTitle = dialogView.findViewById<RadioButton>(R.id.rbSortTitle)
+        val rbSortDate = dialogView.findViewById<RadioButton>(R.id.rbSortDate)
+        val rbAscending = dialogView.findViewById<RadioButton>(R.id.rbAscending)
+        val rbDescending = dialogView.findViewById<RadioButton>(R.id.rbDescending)
+
+        // Pre-select current sort state so the dialog reflects what is active
+        if (sortBy == "title") rbSortTitle.isChecked = true else rbSortDate.isChecked = true
+        if (ascending) rbAscending.isChecked = true else rbDescending.isChecked = true
 
         AlertDialog.Builder(this)
             .setTitle("Sort Words")
-            .setItems(sortOptions) { _, selected ->
-                when (selected) {
-                    0 -> {
-                        sortBy = "title"
-                        ascending = true
-                    }
-
-                    1 -> {
-                        sortBy = "title"
-                        ascending = false
-                    }
-
-                    2 -> {
-                        sortBy = "date"
-                        ascending = true
-                    }
-
-                    3 -> {
-                        sortBy = "date"
-                        ascending = false
-                    }
-                }
+            .setView(dialogView)
+            .setPositiveButton("Apply") { _, _ ->
+                sortBy = if (rbSortTitle.isChecked) "title" else "date"
+                ascending = rbAscending.isChecked
                 loadWords()
             }
             .setNegativeButton("Cancel", null)
