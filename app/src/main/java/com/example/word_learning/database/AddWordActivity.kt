@@ -10,6 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import com.example.word_learning.database.Word
 import com.example.word_learning.database.WordDatabase
 import kotlinx.coroutines.launch
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class AddWordActivity : AppCompatActivity() {
 
@@ -22,7 +25,20 @@ class AddWordActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Enable edge-to-edge display and apply system bar padding to prevent overlap with status/nav bars
+        enableEdgeToEdge()
         setContentView(R.layout.activity_add_word)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+            insets
+        }
 
         etTitle = findViewById(R.id.etTitle)
         etMeaning = findViewById(R.id.etMeaning)

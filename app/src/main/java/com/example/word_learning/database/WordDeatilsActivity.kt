@@ -10,6 +10,9 @@ import androidx.lifecycle.lifecycleScope
 import com.example.word_learning.database.WordDao
 import com.example.word_learning.database.WordDatabase
 import kotlinx.coroutines.launch
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 
 class WordDetailsActivity : AppCompatActivity() {
 
@@ -23,7 +26,19 @@ class WordDetailsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_word_details)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+            insets
+        }
 
         wordId = intent.getIntExtra("WORD_ID", -1)
 
