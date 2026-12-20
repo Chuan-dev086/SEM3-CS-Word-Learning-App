@@ -1,4 +1,3 @@
-
 package com.example.word_learning
 
 import android.content.Intent
@@ -103,7 +102,8 @@ class MainActivity : AppCompatActivity() {
                 start: Int,
                 count: Int,
                 after: Int
-            ) {}
+            ) {
+            }
 
             override fun onTextChanged(
                 s: CharSequence?,
@@ -266,17 +266,17 @@ class MainActivity : AppCompatActivity() {
         val rbSortTitle = dialogView.findViewById<RadioButton>(
             R.id.rbSortTitle
         )
-
         val rbSortDate = dialogView.findViewById<RadioButton>(
             R.id.rbSortDate
         )
-
         val rbAscending = dialogView.findViewById<RadioButton>(
             R.id.rbAscending
         )
-
         val rbDescending = dialogView.findViewById<RadioButton>(
             R.id.rbDescending
+        )
+        val btnSortDone = dialogView.findViewById<Button>(
+            R.id.btnSortDone
         )
 
         // Restore current sorting selection
@@ -292,22 +292,19 @@ class MainActivity : AppCompatActivity() {
             rbDescending.isChecked = true
         }
 
-        AlertDialog.Builder(this)
-            .setTitle("Sort Words")
+        val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
-            .setPositiveButton("Apply") { _, _ ->
+            .create()
 
-                sortBy = if (rbSortTitle.isChecked) {
-                    "title"
-                } else {
-                    "date"
-                }
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-                ascending = rbAscending.isChecked
+        btnSortDone.setOnClickListener {
+            sortBy = if (rbSortTitle.isChecked) "title" else "date"
+            ascending = rbAscending.isChecked
+            loadWords()
+            dialog.dismiss()
+        }
 
-                loadWords()
-            }
-            .setNegativeButton("Cancel", null)
-            .show()
+        dialog.show()
     }
 }
