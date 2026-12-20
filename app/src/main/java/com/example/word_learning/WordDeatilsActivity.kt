@@ -1,7 +1,8 @@
-
 package com.example.word_learning
 
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -91,59 +92,78 @@ class WordDetailsActivity : AppCompatActivity() {
         // Disable actions until the word has loaded.
         setActionButtonsEnabled(false)
 
-        // Mark as completed or move back to new words.
+        // Mark as completed or move back to new words with confirmation.
         btnDone.setOnClickListener {
 
             if (isProcessing) return@setOnClickListener
 
-            isProcessing = true
-            setActionButtonsEnabled(false)
-
-            lifecycleScope.launch {
-                try {
-                    val word = wordDao.getWordById(wordId)
-
-                    if (word != null) {
-
-                        // Reverse the current completion status.
-                        val newStatus = !word.isCompleted
-
-                        wordDao.updateCompletion(wordId, newStatus)
-
-                        Toast.makeText(
-                            this@WordDetailsActivity,
-                            if (newStatus) "Word completed!"
-                            else "Moved back to new words.",
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        finish()
-
-                    } else {
-                        Toast.makeText(
-                            this@WordDetailsActivity,
-                            "Word not found.",
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        finish()
-                    }
-
-                } catch (e: CancellationException) {
-                    throw e
-
-                } catch (e: Exception) {
-                    Toast.makeText(
-                        this@WordDetailsActivity,
-                        "Failed to update word status.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-
-                } finally {
-                    isProcessing = false
-                    setActionButtonsEnabled(true)
-                }
+            val isUndone = btnDone.text.toString() == "Undone"
+            val message = if (isUndone) {
+                "Do you want to move this word back to new list?"
+            } else {
+                "Do you want to move this word to completed list"
             }
+
+            showConfirmDialog(
+                title = "Are you sure?",
+                message = message,
+                leftText = "Yes",
+                leftColor = "#1DA1F2",
+                rightText = "No",
+                rightColor = "#1DA1F2",
+                onLeftClick = {
+                    if (isProcessing) return@showConfirmDialog
+
+                    isProcessing = true
+                    setActionButtonsEnabled(false)
+
+                    lifecycleScope.launch {
+                        try {
+                            val word = wordDao.getWordById(wordId)
+
+                            if (word != null) {
+
+                                // Reverse the current completion status.
+                                val newStatus = !word.isCompleted
+
+                                wordDao.updateCompletion(wordId, newStatus)
+
+                                Toast.makeText(
+                                    this@WordDetailsActivity,
+                                    if (newStatus) "Word completed!"
+                                    else "Moved back to new words.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                                finish()
+
+                            } else {
+                                Toast.makeText(
+                                    this@WordDetailsActivity,
+                                    "Word not found.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                                finish()
+                            }
+
+                        } catch (e: CancellationException) {
+                            throw e
+
+                        } catch (e: Exception) {
+                            Toast.makeText(
+                                this@WordDetailsActivity,
+                                "Failed to update word status.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                        } finally {
+                            isProcessing = false
+                            setActionButtonsEnabled(true)
+                        }
+                    }
+                }
+            )
         }
 
         // Open AddWordActivity to update the selected word.
@@ -165,11 +185,15 @@ class WordDetailsActivity : AppCompatActivity() {
 
             if (isProcessing) return@setOnClickListener
 
-            AlertDialog.Builder(this)
-                .setTitle("Delete Word")
-                .setMessage("Are you sure you want to delete this word?")
-
-                .setPositiveButton("Delete") { _, _ ->
+            showConfirmDialog(
+                title = "Are you sure?",
+                message = "You want to delete this word? Action can not be undone.",
+                leftText = "Cancel",
+                leftColor = "#1DA1F2",
+                rightText = "Delete",
+                rightColor = "#CC0000",
+                onRightClick = {
+                    if (isProcessing) return@showConfirmDialog
 
                     isProcessing = true
                     setActionButtonsEnabled(false)
@@ -206,9 +230,7 @@ class WordDetailsActivity : AppCompatActivity() {
                         }
                     }
                 }
-
-                .setNegativeButton("Cancel", null)
-                .show()
+            )
         }
 
         // Return to the previous screen.
@@ -290,5 +312,50 @@ class WordDetailsActivity : AppCompatActivity() {
         btnDone.isEnabled = enabled
         btnUpdate.isEnabled = enabled
         btnDelete.isEnabled = enabled
+    }
+
+    // Show a reusable rounded confirmation dialog matching the mockup.
+    private fun showConfirmDialog(
+        title: String,
+        message: String,
+        leftText: String,
+        leftColor: String,
+        rightText: String,
+        rightColor: String,
+        onLeftClick: (() -> Unit)? = null,
+        onRightClick: (() -> Unit)? = null
+    ) {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_confirm, null)
+        val tvDialogTitle = dialogView.findViewById<TextView>(R.id.tvDialogTitle)
+        val tvDialogMessage = dialogView.findViewById<TextView>(R.id.tvDialogMessage)
+        val btnLeft = dialogView.findViewById<Button>(R.id.btnDialogLeft)
+        val btnRight = dialogView.findViewById<Button>(R.id.btnDialogRight)
+
+        tvDialogTitle.text = title
+        tvDialogMessage.text = message
+
+        btnLeft.text = leftText
+        btnLeft.backgroundTintList = ColorStateList.valueOf(Color.parseColor(leftColor))
+
+        btnRight.text = rightText
+        btnRight.backgroundTintList = ColorStateList.valueOf(Color.parseColor(rightColor))
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .create()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        btnLeft.setOnClickListener {
+            dialog.dismiss()
+            onLeftClick?.invoke()
+        }
+
+        btnRight.setOnClickListener {
+            dialog.dismiss()
+            onRightClick?.invoke()
+        }
+
+        dialog.show()
     }
 }
