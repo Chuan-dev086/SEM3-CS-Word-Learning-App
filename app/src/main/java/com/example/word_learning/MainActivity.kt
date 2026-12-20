@@ -1,7 +1,7 @@
+
 package com.example.word_learning
 
 import android.content.Intent
-import androidx.core.content.ContextCompat
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -14,9 +14,12 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.word_learning.database.WordDao
@@ -24,6 +27,9 @@ import com.example.word_learning.database.WordDatabase
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
+import android.widget.Toast
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.catch
 
 class MainActivity : AppCompatActivity() {
 
@@ -53,8 +59,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        val database = WordDatabase.getDatabase(applicationContext)
-        wordDao = database.wordDao()
+        wordDao = WordDatabase
+            .getDatabase(applicationContext)
+            .wordDao()
 
         recyclerView = findViewById(R.id.recyclerViewWords)
         emptyState = findViewById(R.id.tvEmptyState)
@@ -66,7 +73,9 @@ class MainActivity : AppCompatActivity() {
         tabNewWords = findViewById(R.id.tabNewWords)
         tabCompletedWords = findViewById(R.id.tabCompletedWords)
 
+        // Initialize RecyclerView and adapter
         wordAdapter = WordAdapter { word ->
+
             val detailsIntent = Intent(
                 this@MainActivity,
                 WordDetailsActivity::class.java
@@ -79,19 +88,28 @@ class MainActivity : AppCompatActivity() {
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = wordAdapter
 
+        // Open Add Word screen
         findViewById<Button>(R.id.btnAddWord).setOnClickListener {
-            startActivity(Intent(this, AddWordActivity::class.java))
+            startActivity(
+                Intent(this, AddWordActivity::class.java)
+            )
         }
 
-        // Search
+        // Search words
         searchEt.addTextChangedListener(object : TextWatcher {
+
             override fun beforeTextChanged(
-                s: CharSequence?, start: Int, count: Int, after: Int
-            ) {
-            }
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {}
 
             override fun onTextChanged(
-                s: CharSequence?, start: Int, before: Int, count: Int
+                s: CharSequence?,
+                start: Int,
+                before: Int,
+                count: Int
             ) {
                 searchQuery = s.toString().trim()
                 loadWords()
@@ -100,7 +118,7 @@ class MainActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // Sort
+        // Sort words
         btnSort.setOnClickListener {
             showSortDialog()
         }
@@ -120,111 +138,173 @@ class MainActivity : AppCompatActivity() {
         }
 
         updateTabAppearance()
-        loadWords()
 
+        // Apply system bar padding
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { view, insets ->
+
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
             )
+
             view.setPadding(
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
                 systemBars.bottom
             )
+
             insets
         }
+
+        loadWords()
     }
 
+    // Load words using lifecycle-aware collection
 
+    // Load words using lifecycle-aware collection
     private fun loadWords() {
+
         wordsJob?.cancel()
 
         wordsJob = lifecycleScope.launch {
-            wordDao.getWords(
-                isCompleted = showingCompleted,
-                searchQuery = searchQuery,
-                sortBy = sortBy,
-                ascending = ascending
-            ).collect { words ->
 
-                // Update the existing adapter with database results
-                wordAdapter.updateWords(words)
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
 
+                wordDao.getWords(
+                    isCompleted = showingCompleted,
+                    searchQuery = searchQuery,
+                    sortBy = sortBy,
+                    ascending = ascending
+                )
+                    .catch { exception ->
 
-                // Update empty state
-                if (words.isEmpty()) {
-                    recyclerView.visibility = View.GONE
-                    emptyState.visibility = View.VISIBLE
-
-                    when {
-                        searchQuery.isNotBlank() -> {
-                            tvEmptyTitle.text = "No matching words found"
-
+                        if (exception is CancellationException) {
+                            throw exception
                         }
 
-                        showingCompleted -> {
-                            tvEmptyTitle.text = "No completed words yet"
+                        wordAdapter.updateWords(emptyList())
 
-                        }
+                        recyclerView.visibility = View.GONE
+                        emptyState.visibility = View.VISIBLE
+                        tvEmptyTitle.text = "Unable to load words"
 
-                        else -> {
-                            tvEmptyTitle.text = "You have no words yet"
-                        }
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Failed to load words. Please try again.",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
-                } else {
-                    recyclerView.visibility = View.VISIBLE
-                    emptyState.visibility = View.GONE
-                }
+                    .collect { words ->
+
+                        wordAdapter.updateWords(words)
+                        updateEmptyState(words.isEmpty())
+
+                    }
             }
         }
     }
 
 
-    private fun updateTabAppearance() {
-        if (showingCompleted) {
-            tabNewWords.setTextColor(
-                getColor(android.R.color.darker_gray)
-            )
-            tabCompletedWords.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    android.R.color.holo_blue_dark
-                )
-            )
+    // Display the appropriate empty-state message
+    private fun updateEmptyState(isEmpty: Boolean) {
+
+        if (isEmpty) {
+
+            recyclerView.visibility = View.GONE
+            emptyState.visibility = View.VISIBLE
+
+            tvEmptyTitle.text = when {
+                searchQuery.isNotBlank() ->
+                    "No matching words found"
+
+                showingCompleted ->
+                    "No completed words yet"
+
+                else ->
+                    "You have no words yet"
+            }
+
         } else {
-            tabNewWords.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    android.R.color.holo_blue_dark
-                )
-            )
-            tabCompletedWords.setTextColor(
-                getColor(android.R.color.darker_gray)
-            )
+
+            recyclerView.visibility = View.VISIBLE
+            emptyState.visibility = View.GONE
         }
     }
 
+    // Update selected tab appearance
+    private fun updateTabAppearance() {
 
+        val selectedColor = ContextCompat.getColor(
+            this,
+            android.R.color.holo_blue_dark
+        )
+
+        val unselectedColor = ContextCompat.getColor(
+            this,
+            android.R.color.darker_gray
+        )
+
+        tabNewWords.setTextColor(
+            if (showingCompleted) unselectedColor else selectedColor
+        )
+
+        tabCompletedWords.setTextColor(
+            if (showingCompleted) selectedColor else unselectedColor
+        )
+    }
+
+    // Display sorting options
     private fun showSortDialog() {
-        val dialogView = layoutInflater.inflate(R.layout.dialog_sort, null)
-        val rbSortTitle = dialogView.findViewById<RadioButton>(R.id.rbSortTitle)
-        val rbSortDate = dialogView.findViewById<RadioButton>(R.id.rbSortDate)
-        val rbAscending = dialogView.findViewById<RadioButton>(R.id.rbAscending)
-        val rbDescending = dialogView.findViewById<RadioButton>(R.id.rbDescending)
 
-        // Pre-select current sort state so the dialog reflects what is active
-        if (sortBy == "title") rbSortTitle.isChecked = true else rbSortDate.isChecked = true
-        if (ascending) rbAscending.isChecked = true else rbDescending.isChecked = true
+        val dialogView = layoutInflater.inflate(
+            R.layout.dialog_sort,
+            null
+        )
+
+        val rbSortTitle = dialogView.findViewById<RadioButton>(
+            R.id.rbSortTitle
+        )
+
+        val rbSortDate = dialogView.findViewById<RadioButton>(
+            R.id.rbSortDate
+        )
+
+        val rbAscending = dialogView.findViewById<RadioButton>(
+            R.id.rbAscending
+        )
+
+        val rbDescending = dialogView.findViewById<RadioButton>(
+            R.id.rbDescending
+        )
+
+        // Restore current sorting selection
+        if (sortBy == "title") {
+            rbSortTitle.isChecked = true
+        } else {
+            rbSortDate.isChecked = true
+        }
+
+        if (ascending) {
+            rbAscending.isChecked = true
+        } else {
+            rbDescending.isChecked = true
+        }
 
         AlertDialog.Builder(this)
             .setTitle("Sort Words")
             .setView(dialogView)
             .setPositiveButton("Apply") { _, _ ->
-                sortBy = if (rbSortTitle.isChecked) "title" else "date"
+
+                sortBy = if (rbSortTitle.isChecked) {
+                    "title"
+                } else {
+                    "date"
+                }
+
                 ascending = rbAscending.isChecked
+
                 loadWords()
             }
             .setNegativeButton("Cancel", null)
