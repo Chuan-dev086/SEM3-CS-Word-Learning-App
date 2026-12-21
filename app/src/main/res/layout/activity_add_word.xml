@@ -125,7 +125,7 @@
                 android:layout_marginBottom="24dp"
                 android:background="@drawable/bg_input_box"
                 android:gravity="top"
-                android:hint="Details"
+                android:hint="Details......................................................................................................"
                 android:inputType="textCapSentences|textMultiLine"
                 android:padding="14dp"
                 android:textColor="#1F2328"
