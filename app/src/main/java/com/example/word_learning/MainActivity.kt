@@ -150,10 +150,12 @@ class MainActivity : AppCompatActivity() {
             findViewById(R.id.main)
         ) { view, insets ->
 
+            // Get the dimensions of the system bars (status bar and navigation bar).
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
             )
 
+            // Set padding on the root view so content isn't hidden behind system bars.
             view.setPadding(
                 systemBars.left,
                 systemBars.top,
@@ -161,6 +163,7 @@ class MainActivity : AppCompatActivity() {
                 systemBars.bottom
             )
 
+            // Return the insets so child views can also receive them if needed.
             insets
         }
 
@@ -239,31 +242,38 @@ class MainActivity : AppCompatActivity() {
 
     // ? Update selected tab appearance (HC)
     private fun updateTabAppearance() {
+        // Define colors for active (selected) and inactive (unselected) tabs.
         val selectedColor = android.graphics.Color.parseColor("#1DA1F2")
         val unselectedColor = android.graphics.Color.parseColor("#757575")
 
         if (showingCompleted) {
+            // Style "New Words" tab as unselected (gray text, normal weight, hidden indicator).
             tabNewWords.setTextColor(unselectedColor)
             tabNewWords.setTypeface(null, android.graphics.Typeface.NORMAL)
             indicatorNewWords.visibility = View.INVISIBLE
 
+            // Style "Completed Words" tab as selected (blue text, bold weight, visible indicator).
             tabCompletedWords.setTextColor(selectedColor)
             tabCompletedWords.setTypeface(null, android.graphics.Typeface.BOLD)
             indicatorCompletedWords.visibility = View.VISIBLE
         } else {
+            // Style "New Words" tab as selected (blue text, bold weight, visible indicator).
             tabNewWords.setTextColor(selectedColor)
             tabNewWords.setTypeface(null, android.graphics.Typeface.BOLD)
             indicatorNewWords.visibility = View.VISIBLE
 
+            // Style "Completed Words" tab as unselected (gray text, normal weight, hidden indicator).
             tabCompletedWords.setTextColor(unselectedColor)
             tabCompletedWords.setTypeface(null, android.graphics.Typeface.NORMAL)
             indicatorCompletedWords.visibility = View.INVISIBLE
         }
     }
 
+
     // * Display sorting options (HC)
     private fun showSortDialog() {
 
+        // Inflate the custom sort dialog layout and bind its views.
         val dialogView = layoutInflater.inflate(
             R.layout.dialog_sort,
             null
@@ -285,7 +295,7 @@ class MainActivity : AppCompatActivity() {
             R.id.btnSortDone
         )
 
-        // Restore current sorting selection
+        // Restore current sorting selection (field and order).
         if (sortBy == "title") {
             rbSortTitle.isChecked = true
         } else {
@@ -298,12 +308,14 @@ class MainActivity : AppCompatActivity() {
             rbDescending.isChecked = true
         }
 
+        // Build the AlertDialog and make the default window background transparent for rounded corners.
         val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
 
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
+        // Save selected sort preferences, reload the word list, and close the dialog.
         btnSortDone.setOnClickListener {
             sortBy = if (rbSortTitle.isChecked) "title" else "date"
             ascending = rbAscending.isChecked
@@ -311,6 +323,8 @@ class MainActivity : AppCompatActivity() {
             dialog.dismiss()
         }
 
+        // Display the sorting dialog.
         dialog.show()
     }
+
 }

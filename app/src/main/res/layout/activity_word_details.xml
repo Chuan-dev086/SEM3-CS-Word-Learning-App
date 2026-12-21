@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Scrollable root container allowing long word details to scroll smoothly -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -12,7 +13,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Title  -->
+        <!-- Screen heading -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -23,13 +24,13 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <!-- Seperate Line  -->
+        <!-- Horizontal divider separating the header from the content -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#D0D7DE" />
 
-        <!-- Content & Vertical Button  -->
+        <!-- Main content container holding action buttons and word details -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -38,7 +39,7 @@
             android:paddingTop="18dp"
             android:paddingBottom="24dp">
 
-            <!-- 3 vertical button(Done, Update,Delete) -->
+            <!-- Horizontal row of 3 equal-width action buttons (Done/Undone, Update, Delete) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -46,6 +47,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <!-- Toggle completion status button ("Done" or "Undone") -->
                 <Button
                     android:id="@+id/btnMarkDone"
                     android:layout_width="0dp"
@@ -63,6 +65,7 @@
                     android:textSize="12sp"
                     app:cornerRadius="8dp" />
 
+                <!-- Edit word button -->
                 <Button
                     android:id="@+id/btnUpdateWord"
                     android:layout_width="0dp"
@@ -81,6 +84,7 @@
                     android:textSize="13sp"
                     app:cornerRadius="8dp" />
 
+                <!-- Delete word button (styled in red for destructive action) -->
                 <Button
                     android:id="@+id/btnDeleteWord"
                     android:layout_width="0dp"
@@ -100,7 +104,7 @@
 
             </LinearLayout>
 
-            <!-- Words Title -->
+            <!-- Word title -->
             <TextView
                 android:id="@+id/tvDetailTitle"
                 android:layout_width="match_parent"
@@ -111,7 +115,7 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-            <!-- Meaning -->
+            <!-- Meaning section -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -131,7 +135,7 @@
                 android:textColor="#333333"
                 android:textSize="14sp" />
 
-            <!-- Synonym -->
+            <!-- Synonyms section -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -151,7 +155,7 @@
                 android:textColor="#333333"
                 android:textSize="14sp" />
 
-            <!-- Details -->
+            <!-- Additional details section -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -170,7 +174,7 @@
                 android:textColor="#333333"
                 android:textSize="14sp" />
 
-            <!-- 保留原 btnBack 控件兼容 WordDetailsActivity.kt，按原型图隐藏 -->
+            <!-- Kept for compatibility with WordDetailsActivity.kt; hidden to match mockup -->
             <Button
                 android:id="@+id/btnBack"
                 android:layout_width="match_parent"

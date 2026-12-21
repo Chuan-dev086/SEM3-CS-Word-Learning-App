@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Root vertical container for the main word list screen -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -18,6 +19,7 @@
         android:orientation="horizontal"
         android:padding="16dp">
 
+        <!-- Search input field with leading search icon -->
         <EditText
             android:id="@+id/searchEt"
             android:layout_width="0dp"
@@ -32,6 +34,7 @@
             android:singleLine="true"
             android:textSize="15sp" />
 
+        <!-- Sort button with ripple effect (opens sorting dialog) -->
         <TextView
             android:id="@+id/btnSort"
             android:layout_width="44dp"
@@ -52,12 +55,13 @@
         android:layout_height="1dp"
         android:background="#E5E7EB" />
 
-    <!-- 2. Middle content area: list + empty state + floating "+ Add New" button -->
+    <!-- 2. Middle content area: overlays the word list, empty state, and floating action button -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- Scrollable word list; clipToPadding="false" + bottom padding keeps the last item above the floating button -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewWords"
             android:layout_width="match_parent"
@@ -67,7 +71,7 @@
             android:paddingTop="12dp"
             android:paddingBottom="80dp" />
 
-        <!-- Empty state (LinearLayout with tvEmptyTitle & tvEmptySubtitle) -->
+        <!-- Empty state view shown when there are no words to display -->
         <LinearLayout
             android:id="@+id/tvEmptyState"
             android:layout_width="match_parent"
@@ -95,11 +99,9 @@
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
-
-
         </LinearLayout>
 
-        <!-- Floating "+ Add New" pill button at bottom-right -->
+        <!-- Floating "+ Add New" pill button anchored to the bottom-right corner -->
         <Button
             android:id="@+id/btnAddWord"
             android:layout_width="wrap_content"
@@ -130,14 +132,14 @@
         android:layout_height="1dp"
         android:background="#E5E7EB" />
 
-    <!-- 3. Bottom Tab bar (matches tabNewWords / tabCompletedWords IDs) -->
+    <!-- 3. Bottom tab bar for switching between "New Word" and "Completed Word" lists -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:background="#FFFFFF"
         android:orientation="horizontal">
 
-        <!-- New Word Tab -->
+        <!-- New Word Tab (active by default) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -155,6 +157,7 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
+            <!-- Active underline indicator -->
             <View
                 android:id="@+id/indicatorNewWords"
                 android:layout_width="match_parent"
@@ -163,7 +166,7 @@
 
         </LinearLayout>
 
-        <!-- Completed Word Tab -->
+        <!-- Completed Word Tab (inactive by default) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -180,6 +183,7 @@
                 android:textColor="#757575"
                 android:textSize="14sp" />
 
+            <!-- Underline indicator kept invisible (not gone) to preserve layout alignment -->
             <View
                 android:id="@+id/indicatorCompletedWords"
                 android:layout_width="match_parent"

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Custom rounded confirmation dialog layout (used with transparent AlertDialog window) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -7,6 +8,7 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <!-- Dialog title (set dynamically in showConfirmDialog) -->
     <TextView
         android:id="@+id/tvDialogTitle"
         android:layout_width="match_parent"
@@ -16,6 +18,7 @@
         android:textSize="18sp"
         android:textStyle="bold" />
 
+    <!-- Dialog body message -->
     <TextView
         android:id="@+id/tvDialogMessage"
         android:layout_width="match_parent"
@@ -26,6 +29,7 @@
         android:textColor="#333333"
         android:textSize="14sp" />
 
+    <!-- Horizontal row of two equal-width action buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -33,6 +37,7 @@
         android:gravity="center"
         android:orientation="horizontal">
 
+        <!-- Left action button (e.g., Cancel / No; color and text configured dynamically) -->
         <Button
             android:id="@+id/btnDialogLeft"
             android:layout_width="0dp"
@@ -49,6 +54,7 @@
             android:textStyle="bold"
             app:cornerRadius="6dp" />
 
+        <!-- Right action button (e.g., Delete / Yes; color and text configured dynamically) -->
         <Button
             android:id="@+id/btnDialogRight"
             android:layout_width="0dp"

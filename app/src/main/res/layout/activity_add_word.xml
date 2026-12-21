@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?><!-- Root scrollable container; fillViewport ensures the content stretches to fill the screen height -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
@@ -7,12 +7,13 @@
     android:background="#FFFFFF"
     android:fillViewport="true">
 
+    <!-- Main vertical container holding the header and form -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Top title bar -->
+        <!-- Screen heading (changes to "Update Word" in edit mode) -->
         <TextView
             android:id="@+id/tvAddWordHeading"
             android:layout_width="match_parent"
@@ -24,13 +25,13 @@
             android:textSize="20sp"
             android:textStyle="bold" />
 
-        <!-- Top divider -->
+        <!-- Horizontal divider separating the header from the form -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#D0D7DE" />
 
-        <!-- Form section -->
+        <!-- Form section (uses layout_weight="1" to fill remaining vertical space) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
@@ -40,6 +41,7 @@
             android:paddingTop="20dp"
             android:paddingBottom="24dp">
 
+            <!-- Title input group (required) -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -63,6 +65,7 @@
                 android:textColorHint="#9CA3AF"
                 android:textSize="15sp" />
 
+            <!-- Meaning input group (required) -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -86,6 +89,7 @@
                 android:textColorHint="#9CA3AF"
                 android:textSize="15sp" />
 
+            <!-- Synonyms input group (optional) -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -109,6 +113,7 @@
                 android:textColorHint="#9CA3AF"
                 android:textSize="15sp" />
 
+            <!-- Details input group (optional, multi-line text area aligned to top) -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -132,13 +137,13 @@
                 android:textColorHint="#9CA3AF"
                 android:textSize="15sp" />
 
-            <!-- Spacer to push the primary button to the bottom -->
+            <!-- Flexible spacer to push the submit button to the bottom of the screen -->
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <!-- Primary submit button -->
+            <!-- Primary pill-shaped submit button (changes to "Update" in edit mode) -->
             <Button
                 android:id="@+id/btnSaveWord"
                 android:layout_width="match_parent"

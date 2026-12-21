@@ -51,10 +51,12 @@ class WordDetailsActivity : AppCompatActivity() {
             findViewById(R.id.main)
         ) { view, insets ->
 
+            // Get the dimensions of the system bars (status bar and navigation bar).
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars()
             )
 
+            // Apply the system bar sizes as padding so content isn't hidden behind them.
             view.setPadding(
                 systemBars.left,
                 systemBars.top,
@@ -62,8 +64,10 @@ class WordDetailsActivity : AppCompatActivity() {
                 systemBars.bottom
             )
 
+            // Return the insets so child views can also receive them if needed.
             insets
         }
+
 
         // ! Retrieve the selected word ID from MainActivity.
         wordId = intent.getIntExtra("WORD_ID", -1)
@@ -272,11 +276,11 @@ class WordDetailsActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Display the word information(HC).
+// Display the word information. (HC)
                 tvTitle.text = word.title
                 tvMeaning.text = word.meaning
 
-                // Display fallback text when optional fields are empty(HC).
+// Display fallback text when optional fields are empty. (HC)
                 tvSynonyms.text = word.synonyms.ifBlank {
                     "No synonyms added."
                 }
@@ -285,7 +289,7 @@ class WordDetailsActivity : AppCompatActivity() {
                     "No additional details."
                 }
 
-                // Change the button depending on completion status(HC).
+// Update the button text based on completion status. (HC)
                 btnDone.text = if (word.isCompleted) {
                     "Undone"
                 } else {
@@ -319,7 +323,7 @@ class WordDetailsActivity : AppCompatActivity() {
         btnDelete.isEnabled = enabled
     }
 
-    // Show a reusable rounded confirmation dialog matching the mockup(HC).
+    // Show a reusable rounded confirmation dialog matching the mockup. (HC)
     private fun showConfirmDialog(
         title: String,
         message: String,
@@ -330,37 +334,46 @@ class WordDetailsActivity : AppCompatActivity() {
         onLeftClick: (() -> Unit)? = null,
         onRightClick: (() -> Unit)? = null
     ) {
+        // Inflate the custom dialog layout and bind its views.
         val dialogView = layoutInflater.inflate(R.layout.dialog_confirm, null)
         val tvDialogTitle = dialogView.findViewById<TextView>(R.id.tvDialogTitle)
         val tvDialogMessage = dialogView.findViewById<TextView>(R.id.tvDialogMessage)
         val btnLeft = dialogView.findViewById<Button>(R.id.btnDialogLeft)
         val btnRight = dialogView.findViewById<Button>(R.id.btnDialogRight)
 
+        // Set the dialog title and message text.
         tvDialogTitle.text = title
         tvDialogMessage.text = message
 
+        // Configure the left button text and background tint color.
         btnLeft.text = leftText
         btnLeft.backgroundTintList = ColorStateList.valueOf(Color.parseColor(leftColor))
 
+        // Configure the right button text and background tint color.
         btnRight.text = rightText
         btnRight.backgroundTintList = ColorStateList.valueOf(Color.parseColor(rightColor))
 
+        // Build the AlertDialog using the custom view.
         val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
 
+        // Remove the default dialog window background so custom rounded corners show properly.
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
+        // Dismiss the dialog and trigger the left button callback when clicked.
         btnLeft.setOnClickListener {
             dialog.dismiss()
             onLeftClick?.invoke()
         }
 
+        // Dismiss the dialog and trigger the right button callback when clicked.
         btnRight.setOnClickListener {
             dialog.dismiss()
             onRightClick?.invoke()
         }
 
+        // Display the configured dialog on screen.
         dialog.show()
     }
 }

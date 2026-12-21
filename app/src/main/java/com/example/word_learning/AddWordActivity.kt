@@ -1,4 +1,3 @@
-
 package com.example.word_learning
 
 import android.os.Bundle
@@ -32,15 +31,15 @@ class AddWordActivity : AppCompatActivity() {
         setContentView(R.layout.activity_add_word) // adding layout
 
         // attaches a listener that Android calls whenever system bar sizes are known or change (such as rotating the phone or switching navigation modes) (HC)
+        // Adjust layout padding dynamically so system bars don't overlap the app content
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
+            // Get the size of the status bar (top) and navigation bar (bottom)
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-
+            // Push the view's content inward by applying the bar sizes as padding
             view.setPadding(
-                systemBars.left,
-                systemBars.top,
-                systemBars.right,
-                systemBars.bottom
+                systemBars.left, systemBars.top, systemBars.right, systemBars.bottom
             )
+            // Pass the insets along to child views
             insets
         }
 
@@ -53,27 +52,26 @@ class AddWordActivity : AppCompatActivity() {
         val btnCancel = findViewById<Button>(R.id.btnCancel)
 
         val wordDao = WordDatabase // get access to queries and db
-            .getDatabase(applicationContext)
-            .wordDao()
+            .getDatabase(applicationContext).wordDao()
 
         wordId = intent.`getIntExtra`("WORD_ID", -1) // getting word id
 
 
-// ! Load existing word when editing if word exists
+// ! Load existing word data when in edit mode
         if (wordId != -1) {
 
             // Change the screen heading and button text. (HC)
             findViewById<TextView>(R.id.tvAddWordHeading)?.text = "Update Word"
             btnSave.text = "Update"
 
-            // ? Prevent updating before the existing word has loaded.
+            // ? Prevent saving before the existing word finishes loading.
             btnSave.isEnabled = false
 
             lifecycleScope.launch {
                 try {
                     val word = wordDao.getWordById(wordId)
 
-                    // if word isn't empty
+                    // If the word was found in the database
                     if (word != null) {
 
                         // Fill the input fields with the existing word data.
@@ -84,9 +82,7 @@ class AddWordActivity : AppCompatActivity() {
 
                     } else {
                         Toast.makeText(
-                            this@AddWordActivity,
-                            "Word not found.",
-                            Toast.LENGTH_SHORT
+                            this@AddWordActivity, "Word not found.", Toast.LENGTH_SHORT
                         ).show()
 
                         finish()
@@ -98,9 +94,7 @@ class AddWordActivity : AppCompatActivity() {
 
                 } catch (e: Exception) {
                     Toast.makeText(
-                        this@AddWordActivity,
-                        "Failed to load word.",
-                        Toast.LENGTH_SHORT
+                        this@AddWordActivity, "Failed to load word.", Toast.LENGTH_SHORT
                     ).show()
 
                     finish()
@@ -111,6 +105,7 @@ class AddWordActivity : AppCompatActivity() {
                 }
             }
         }
+
 
         // ! trims and check your input b4 saving
         btnSave.setOnClickListener {
@@ -123,9 +118,7 @@ class AddWordActivity : AppCompatActivity() {
             // * Empty checking validation
             if (title.isEmpty() || meaning.isEmpty()) {
                 Toast.makeText(
-                    this,
-                    "Please enter the word title and meaning.",
-                    Toast.LENGTH_SHORT
+                    this, "Please enter the word title and meaning.", Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
             }
@@ -142,9 +135,7 @@ class AddWordActivity : AppCompatActivity() {
 
                     if (isDuplicate) {
                         Toast.makeText(
-                            this@AddWordActivity,
-                            "This word already exists!",
-                            Toast.LENGTH_SHORT
+                            this@AddWordActivity, "This word already exists!", Toast.LENGTH_SHORT
                         ).show()
 
                         return@launch
@@ -155,10 +146,7 @@ class AddWordActivity : AppCompatActivity() {
 
                         // Insert new word
                         val newWord = Word(
-                            title = title,
-                            meaning = meaning,
-                            synonyms = synonyms,
-                            details = details
+                            title = title, meaning = meaning, synonyms = synonyms, details = details
                         )
 
                         wordDao.insertWord(newWord)
@@ -170,20 +158,15 @@ class AddWordActivity : AppCompatActivity() {
                             ?: throw IllegalStateException("Word not found.")
 
                         val updatedWord = oldWord.copy(
-                            title = title,
-                            meaning = meaning,
-                            synonyms = synonyms,
-                            details = details
+                            title = title, meaning = meaning, synonyms = synonyms, details = details
                         )
 
                         wordDao.updateWord(updatedWord)
                     }
 
                     Toast.makeText(
-                        this@AddWordActivity,
-                        if (wordId == -1) "Word saved successfully!"
-                        else "Word updated successfully!",
-                        Toast.LENGTH_SHORT
+                        this@AddWordActivity, if (wordId == -1) "Word saved successfully!"
+                        else "Word updated successfully!", Toast.LENGTH_SHORT
                     ).show()
 
                     finish()
@@ -193,10 +176,8 @@ class AddWordActivity : AppCompatActivity() {
                 } catch (e: Exception) {
 
                     Toast.makeText(
-                        this@AddWordActivity,
-                        if (wordId == -1) "Failed to save word."
-                        else "Failed to update word.",
-                        Toast.LENGTH_SHORT
+                        this@AddWordActivity, if (wordId == -1) "Failed to save word."
+                        else "Failed to update word.", Toast.LENGTH_SHORT
                     ).show()
 
                 } finally {
