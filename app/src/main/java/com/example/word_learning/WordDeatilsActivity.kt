@@ -39,13 +39,14 @@ class WordDetailsActivity : AppCompatActivity() {
     // Prevents actions while a database operation is running.
     private var isProcessing = false
 
+    // oncreate lifefcyle function
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
         setContentView(R.layout.activity_word_details)
 
-        // Adjust the screen padding for system bars.
+        // Adjust the screen padding for system bars (HC).
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { view, insets ->
@@ -64,15 +65,16 @@ class WordDetailsActivity : AppCompatActivity() {
             insets
         }
 
-        // Retrieve the selected word ID from MainActivity.
+        // ! Retrieve the selected word ID from MainActivity.
         wordId = intent.getIntExtra("WORD_ID", -1)
 
+        // if word doesn't exist then immediatley stop the program
         if (wordId == -1) {
             finish()
             return
         }
 
-        // Connect to the existing Room database.
+        // * Connect to the existing Room database.
         wordDao = WordDatabase
             .getDatabase(applicationContext)
             .wordDao()
@@ -92,10 +94,10 @@ class WordDetailsActivity : AppCompatActivity() {
         // Disable actions until the word has loaded.
         setActionButtonsEnabled(false)
 
-        // Mark as completed or move back to new words with confirmation.
+        // ! Mark as completed or move back to new words with confirmation.
         btnDone.setOnClickListener {
 
-            if (isProcessing) return@setOnClickListener
+            if (isProcessing) return@setOnClickListener // stop the program if a previous operation is running
 
             val isUndone = btnDone.text.toString() == "Undone"
             val message = if (isUndone) {
@@ -114,16 +116,17 @@ class WordDetailsActivity : AppCompatActivity() {
                 onLeftClick = {
                     if (isProcessing) return@showConfirmDialog
 
-                    isProcessing = true
+                    isProcessing = true // prevents spam submission
                     setActionButtonsEnabled(false)
 
+                    // continues and change the completion status if user press confirm
                     lifecycleScope.launch {
                         try {
                             val word = wordDao.getWordById(wordId)
 
                             if (word != null) {
 
-                                // Reverse the current completion status.
+                                // ! Reverse the current completion status.
                                 val newStatus = !word.isCompleted
 
                                 wordDao.updateCompletion(wordId, newStatus)
@@ -166,7 +169,7 @@ class WordDetailsActivity : AppCompatActivity() {
             )
         }
 
-        // Open AddWordActivity to update the selected word.
+        // * Open AddWordActivity to update the selected word.
         btnUpdate.setOnClickListener {
 
             if (isProcessing) return@setOnClickListener
@@ -180,7 +183,7 @@ class WordDetailsActivity : AppCompatActivity() {
             startActivity(updateIntent)
         }
 
-        // Ask for confirmation before permanently deleting a word.
+        // ! Ask for confirmation before permanently deleting a word.
         btnDelete.setOnClickListener {
 
             if (isProcessing) return@setOnClickListener
@@ -202,6 +205,7 @@ class WordDetailsActivity : AppCompatActivity() {
                         try {
                             val word = wordDao.getWordById(wordId)
 
+                            // deletes the word if it exist
                             if (word != null) {
                                 wordDao.deleteWord(word)
                             }
@@ -242,7 +246,7 @@ class WordDetailsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        // Reload details when returning from the update screen.
+        // ! Reload details when returning from the update screen.
         loadWordDetails()
     }
 
@@ -256,6 +260,7 @@ class WordDetailsActivity : AppCompatActivity() {
             try {
                 val word = wordDao.getWordById(wordId)
 
+                // if word doesn't exists auto return
                 if (word == null) {
                     Toast.makeText(
                         this@WordDetailsActivity,
@@ -267,11 +272,11 @@ class WordDetailsActivity : AppCompatActivity() {
                     return@launch
                 }
 
-                // Display the word information.
+                // Display the word information(HC).
                 tvTitle.text = word.title
                 tvMeaning.text = word.meaning
 
-                // Display fallback text when optional fields are empty.
+                // Display fallback text when optional fields are empty(HC).
                 tvSynonyms.text = word.synonyms.ifBlank {
                     "No synonyms added."
                 }
@@ -280,14 +285,14 @@ class WordDetailsActivity : AppCompatActivity() {
                     "No additional details."
                 }
 
-                // Change the button depending on completion status.
+                // Change the button depending on completion status(HC).
                 btnDone.text = if (word.isCompleted) {
                     "Undone"
                 } else {
                     "Done"
                 }
 
-                // Allow interaction after successful loading.
+                // * Allow interaction after successful loading.
                 if (!isProcessing) {
                     setActionButtonsEnabled(true)
                 }
@@ -307,14 +312,14 @@ class WordDetailsActivity : AppCompatActivity() {
         }
     }
 
-    // Enable or disable all buttons that modify the word.
+    // ! Enable or disable all buttons that modify the word.
     private fun setActionButtonsEnabled(enabled: Boolean) {
         btnDone.isEnabled = enabled
         btnUpdate.isEnabled = enabled
         btnDelete.isEnabled = enabled
     }
 
-    // Show a reusable rounded confirmation dialog matching the mockup.
+    // Show a reusable rounded confirmation dialog matching the mockup(HC).
     private fun showConfirmDialog(
         title: String,
         message: String,

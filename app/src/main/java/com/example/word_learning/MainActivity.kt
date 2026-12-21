@@ -85,13 +85,13 @@ class MainActivity : AppCompatActivity() {
                 WordDetailsActivity::class.java
             )
 
-            detailsIntent.putExtra("WORD_ID", word.id)
+            detailsIntent.putExtra("WORD_ID", word.id) // ! attaches the tapped word's database ID to the Intent so WordDetailsActivity knows which word to load from Room once it opens.
             startActivity(detailsIntent) // ? opens details page
         }
 
         // initalize recyclerView
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = wordAdapter
+        recyclerView.layoutManager = LinearLayoutManager(this) // Tells RecyclerView to stack rows vertically
+        recyclerView.adapter = wordAdapter //  Hands RecyclerView the adapter that knows your Word data, row XML layout, and click behavior.
 
         // * Open Add Word screen
         findViewById<Button>(R.id.btnAddWord).setOnClickListener {
@@ -167,7 +167,7 @@ class MainActivity : AppCompatActivity() {
         loadWords()
     }
 
-    // loadWords function
+    // ? fetches List<Word> and hands it to wordAdapter
     private fun loadWords() {
 
         wordsJob?.cancel() // kill wordsJob if not null
@@ -176,7 +176,7 @@ class MainActivity : AppCompatActivity() {
 
             repeatOnLifecycle(Lifecycle.State.STARTED) { // launches a new coroutine
 
-                wordDao.getWords(
+                wordDao.getWords( // fetches the list of wordv
                     isCompleted = showingCompleted,
                     searchQuery = searchQuery,
                     sortBy = sortBy,

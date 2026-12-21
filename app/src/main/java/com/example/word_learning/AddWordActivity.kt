@@ -28,9 +28,10 @@ class AddWordActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_add_word)
+        enableEdgeToEdge() // Lets your app draw behind the top status bar and bottom navigation bar for a full-screen look
+        setContentView(R.layout.activity_add_word) // adding layout
 
+        // attaches a listener that Android calls whenever system bar sizes are known or change (such as rotating the phone or switching navigation modes) (HC)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
 
@@ -40,7 +41,6 @@ class AddWordActivity : AppCompatActivity() {
                 systemBars.right,
                 systemBars.bottom
             )
-
             insets
         }
 
@@ -52,27 +52,28 @@ class AddWordActivity : AppCompatActivity() {
         val btnSave = findViewById<Button>(R.id.btnSaveWord)
         val btnCancel = findViewById<Button>(R.id.btnCancel)
 
-        val wordDao = WordDatabase
+        val wordDao = WordDatabase // get access to queries and db
             .getDatabase(applicationContext)
             .wordDao()
 
-        wordId = intent.getIntExtra("WORD_ID", -1)
+        wordId = intent.`getIntExtra`("WORD_ID", -1) // getting word id
 
 
-// Load existing word when editing
+// ! Load existing word when editing if word exists
         if (wordId != -1) {
 
-            // Change the screen heading and button text.
+            // Change the screen heading and button text. (HC)
             findViewById<TextView>(R.id.tvAddWordHeading)?.text = "Update Word"
             btnSave.text = "Update"
 
-            // Prevent updating before the existing word has loaded.
+            // ? Prevent updating before the existing word has loaded.
             btnSave.isEnabled = false
 
             lifecycleScope.launch {
                 try {
                     val word = wordDao.getWordById(wordId)
 
+                    // if word isn't empty
                     if (word != null) {
 
                         // Fill the input fields with the existing word data.
@@ -105,12 +106,13 @@ class AddWordActivity : AppCompatActivity() {
                     finish()
 
                 } finally {
-                    // Re-enable the button after loading finishes.
+                    // ? Re-enable the button after loading finishes.
                     btnSave.isEnabled = true
                 }
             }
         }
 
+        // ! trims and check your input b4 saving
         btnSave.setOnClickListener {
 
             val title = etTitle.text.toString().trim()
@@ -118,7 +120,7 @@ class AddWordActivity : AppCompatActivity() {
             val synonyms = etSynonyms.text.toString().trim()
             val details = etDetails.text.toString().trim()
 
-            // Validate required fields
+            // * Empty checking validation
             if (title.isEmpty() || meaning.isEmpty()) {
                 Toast.makeText(
                     this,
@@ -128,13 +130,13 @@ class AddWordActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Prevent repeated submissions
+            // ? Prevent spam submissions
             btnSave.isEnabled = false
 
             lifecycleScope.launch {
                 try {
 
-                    // Check whether another word already has this title.
+                    // * Check whether another word already has this title. (duplicate checking)
                     // wordId is -1 when adding a new word.
                     val isDuplicate = wordDao.doesWordExist(title, wordId)
 
@@ -148,7 +150,7 @@ class AddWordActivity : AppCompatActivity() {
                         return@launch
                     }
 
-                    // Continue saving or updating if no duplicate is found.
+                    // ! Continue saving or updating if no duplicate is found.
                     if (wordId == -1) {
 
                         // Insert new word
@@ -163,7 +165,7 @@ class AddWordActivity : AppCompatActivity() {
 
                     } else {
 
-                        // Update existing word
+                        // ? Update existing word
                         val oldWord = wordDao.getWordById(wordId)
                             ?: throw IllegalStateException("Word not found.")
 
