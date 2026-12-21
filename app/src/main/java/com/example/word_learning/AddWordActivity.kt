@@ -134,6 +134,21 @@ class AddWordActivity : AppCompatActivity() {
             lifecycleScope.launch {
                 try {
 
+                    // Check whether another word already has this title.
+                    // wordId is -1 when adding a new word.
+                    val isDuplicate = wordDao.doesWordExist(title, wordId)
+
+                    if (isDuplicate) {
+                        Toast.makeText(
+                            this@AddWordActivity,
+                            "This word already exists!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        return@launch`
+                    }
+
+                    // Continue saving or updating if no duplicate is found.
                     if (wordId == -1) {
 
                         // Insert new word

@@ -47,4 +47,15 @@ interface WordDao {
 
     @Query("UPDATE words SET isCompleted = :completed WHERE id = :id")
     suspend fun updateCompletion(id: Int, completed: Boolean)
+
+    // Check whether another word already uses the same title.
+// excludeId allows the current word to keep its own title when updating.
+    @Query("""
+    SELECT EXISTS(
+        SELECT 1 FROM words
+        WHERE title = :title COLLATE NOCASE
+        AND id != :excludeId
+    )
+""")
+    suspend fun doesWordExist(title: String, excludeId: Int): Boolean
 }
