@@ -44,6 +44,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tabNewWords: TextView
     private lateinit var tabCompletedWords: TextView
+    private lateinit var indicatorNewWords: View
+    private lateinit var indicatorCompletedWords: View
 
     private var searchQuery = ""
     private var sortBy = "date"
@@ -71,6 +73,8 @@ class MainActivity : AppCompatActivity() {
 
         tabNewWords = findViewById(R.id.tabNewWords)
         tabCompletedWords = findViewById(R.id.tabCompletedWords)
+        indicatorNewWords = findViewById(R.id.indicatorNewWords)
+        indicatorCompletedWords = findViewById(R.id.indicatorCompletedWords)
 
         // Initialize RecyclerView and adapter
         wordAdapter = WordAdapter { word ->
@@ -234,25 +238,28 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Update selected tab appearance
+// Update selected tab appearance
     private fun updateTabAppearance() {
+        val selectedColor = android.graphics.Color.parseColor("#1DA1F2")
+        val unselectedColor = android.graphics.Color.parseColor("#757575")
 
-        val selectedColor = ContextCompat.getColor(
-            this,
-            android.R.color.holo_blue_dark
-        )
+        if (showingCompleted) {
+            tabNewWords.setTextColor(unselectedColor)
+            tabNewWords.setTypeface(null, android.graphics.Typeface.NORMAL)
+            indicatorNewWords.visibility = View.INVISIBLE
 
-        val unselectedColor = ContextCompat.getColor(
-            this,
-            android.R.color.darker_gray
-        )
+            tabCompletedWords.setTextColor(selectedColor)
+            tabCompletedWords.setTypeface(null, android.graphics.Typeface.BOLD)
+            indicatorCompletedWords.visibility = View.VISIBLE
+        } else {
+            tabNewWords.setTextColor(selectedColor)
+            tabNewWords.setTypeface(null, android.graphics.Typeface.BOLD)
+            indicatorNewWords.visibility = View.VISIBLE
 
-        tabNewWords.setTextColor(
-            if (showingCompleted) unselectedColor else selectedColor
-        )
-
-        tabCompletedWords.setTextColor(
-            if (showingCompleted) selectedColor else unselectedColor
-        )
+            tabCompletedWords.setTextColor(unselectedColor)
+            tabCompletedWords.setTypeface(null, android.graphics.Typeface.NORMAL)
+            indicatorCompletedWords.visibility = View.INVISIBLE
+        }
     }
 
     // Display sorting options
