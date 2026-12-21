@@ -12,7 +12,7 @@ import android.widget.RadioButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatActivity //base screen
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -54,15 +54,16 @@ class MainActivity : AppCompatActivity() {
 
     private var wordsJob: Job? = null
 
+    // * oncreate lifecycle function when creating the screen
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+        super.onCreate(savedInstanceState) // Runs AppCompatActivity's own startup logic first
 
-        enableEdgeToEdge()
+        enableEdgeToEdge() //Lets your app draw behind the top status bar and bottom navigation bar for a full-screen look
         setContentView(R.layout.activity_main)
 
         wordDao = WordDatabase
             .getDatabase(applicationContext)
-            .wordDao()
+            .wordDao() // access database and queries
 
         recyclerView = findViewById(R.id.recyclerViewWords)
         emptyState = findViewById(R.id.tvEmptyState)
@@ -76,7 +77,7 @@ class MainActivity : AppCompatActivity() {
         indicatorNewWords = findViewById(R.id.indicatorNewWords)
         indicatorCompletedWords = findViewById(R.id.indicatorCompletedWords)
 
-        // Initialize RecyclerView and adapter
+        //  Initialize adapter
         wordAdapter = WordAdapter { word ->
 
             val detailsIntent = Intent(
@@ -85,41 +86,42 @@ class MainActivity : AppCompatActivity() {
             )
 
             detailsIntent.putExtra("WORD_ID", word.id)
-            startActivity(detailsIntent)
+            startActivity(detailsIntent) // ? opens details page
         }
 
+        // initalize recyclerView
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = wordAdapter
 
-        // Open Add Word screen
+        // * Open Add Word screen
         findViewById<Button>(R.id.btnAddWord).setOnClickListener {
             startActivity(
                 Intent(this, AddWordActivity::class.java)
             )
         }
 
-        // Search words
+        // ? Search words
         searchEt.addTextChangedListener(object : TextWatcher {
 
             override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
+                s: CharSequence?, // text
+                start: Int, //index num where the change begin
+                count: Int, // number of old char about to replaced
+                after: Int // number of new characters about to replace them
             ) {
             }
 
             override fun onTextChanged(
                 s: CharSequence?,
                 start: Int,
-                before: Int,
-                count: Int
+                before: Int, // number of characters that were replaced
+                count: Int // number of new char that were added
             ) {
                 searchQuery = s.toString().trim()
                 loadWords()
             }
 
-            override fun afterTextChanged(s: Editable?) {}
+            override fun afterTextChanged(s: Editable?) {} // hands you the live Editable?
         })
 
         // Sort words
@@ -143,7 +145,7 @@ class MainActivity : AppCompatActivity() {
 
         updateTabAppearance()
 
-        // Apply system bar padding
+        // * Apply system bar padding (HC)
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { view, insets ->
@@ -165,16 +167,14 @@ class MainActivity : AppCompatActivity() {
         loadWords()
     }
 
-    // Load words using lifecycle-aware collection
-
-    // Load words using lifecycle-aware collection
+    // loadWords function
     private fun loadWords() {
 
-        wordsJob?.cancel()
+        wordsJob?.cancel() // kill wordsJob if not null
 
         wordsJob = lifecycleScope.launch {
 
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { // launches a new coroutine
 
                 wordDao.getWords(
                     isCompleted = showingCompleted,
@@ -182,6 +182,7 @@ class MainActivity : AppCompatActivity() {
                     sortBy = sortBy,
                     ascending = ascending
                 )
+                    // ! catch and runs when a error occurs
                     .catch { exception ->
 
                         if (exception is CancellationException) {
@@ -200,18 +201,17 @@ class MainActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
                     }
+                    // * runs automatically whenever a word is added,updated or deleted
                     .collect { words ->
-
                         wordAdapter.updateWords(words)
                         updateEmptyState(words.isEmpty())
-
                     }
             }
         }
     }
 
 
-    // Display the appropriate empty-state message
+    // ! Display the appropriate empty-state message
     private fun updateEmptyState(isEmpty: Boolean) {
 
         if (isEmpty) {
@@ -237,8 +237,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Update selected tab appearance
-// Update selected tab appearance
+    // ? Update selected tab appearance (HC)
     private fun updateTabAppearance() {
         val selectedColor = android.graphics.Color.parseColor("#1DA1F2")
         val unselectedColor = android.graphics.Color.parseColor("#757575")
@@ -262,7 +261,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Display sorting options
+    // * Display sorting options (HC)
     private fun showSortDialog() {
 
         val dialogView = layoutInflater.inflate(
