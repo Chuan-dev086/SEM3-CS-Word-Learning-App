@@ -145,7 +145,7 @@ class AddWordActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        return@launch`
+                        return@launch
                     }
 
                     // Continue saving or updating if no duplicate is found.
