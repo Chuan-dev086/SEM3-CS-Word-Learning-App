@@ -175,6 +175,7 @@
                 android:textSize="14sp" />
 
             <!-- Kept for compatibility with WordDetailsActivity.kt; hidden to match mockup -->
+            <!-- (Unused) -->
             <Button
                 android:id="@+id/btnBack"
                 android:layout_width="match_parent"
